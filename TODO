@@ -1,0 +1,68 @@
+TEST CASE GENERATION
+REFACTOR TEST CASE GENERATION: https://developersvoice.com/blog/ai/llms-for-test-case-generation/
+Remove all fuzzing and ground truth implementations for now
+
+Do that first, create generate BDD gherkin.
+Fuzz with Scenario outline and examples.(Where applicable)
+
+
+TEST IMPLEMENTATION
+
+Have a look at inline-snapshot and the python sdk docs for testing: https://modelcontextprotocol.github.io/python-sdk/testing/
+Also try to find out how lastmile generates test cases: https://mcp-eval.ai/test-generation
+https://github.com/lastmile-ai/mcp-eval
+
+
+
+
+## Updates to MCP-Probe-Pilot
+
+Keep the discovery module, in addition to the MCP capability discovery, the system should also use a abstract syntaxt tree to index the code base given to the discovery module as a file path(the indexing logic should live in the discovery module). A new Gherkin generator should be implemented which combine both the AST and the DiscoveryResult to create the Gherkin Tests. For this we can use a specialized prompt.
+
+In addition the testing scenarios that we are generating should be categorized as follows:
+- Unit tests: tools (resource, prompts are very basic. Should we write tests for those?)
+    Each unit test should have its own feature file
+- Integration tests: Workflows identified through discovery. Workflows can be of the following types
+    Prompt-Driven: A Prompt is retrieved -> The user fills arguments -> The generic LLM uses the prompt -> The LLM calls a Tool.
+    Resource-Augmented: A Tool is called -> It returns a Resource URI -> The client reads the Resource.
+    Chain-of-Thought: Tool A output (e.g., "search_results") becomes Tool B input (e.g., "summarize_text").
+    All integration tests should be in one feature file.
+The generator modude should have seperate files that show unit_test_generator, and integration_test_generator(You may use a test_generator base file for common implementation)
+
+
+
+
+# FINAL IMPROVEments
+
+- Indexer should be smarty-fied to replace the updated code
+
+
+
+Improvements
+
+
+Gherkin Result should be stored in core/models/
+Concurrency limit should be originating from orchestrator
+output directory also should be set in the orchestrator
+
+System must be able to skip with --generate-new is false and go directly to the run script.
+It should be smart enough to identify that tests already exist
+
+
+TODO
+
+Step implemntation
+Test Validation
+
+Compliance Checking
+Coverage Calculation
+MCP service UI + Report Generation
+
+Dummy tekton implementation
+Ensure that the mcp-probe-service stays active even when it hits an error (for example index overflow)
+
+Fuzzing???
+
+No dependency management
+- if a dependency missing is identified via the evaluator
+- this missing dependency needs to be installed
