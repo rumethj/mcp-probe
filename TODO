@@ -66,3 +66,17 @@ Fuzzing???
 No dependency management
 - if a dependency missing is identified via the evaluator
 - this missing dependency needs to be installed
+
+Make the planner use the LLM client
+
+
+Need to rethink the methods
+- Chain-of-Calls: the output of one Tool invocation is passed as input to another.
+- Resource-Augmented: a Tool creates or mutates state, and a Resource is subsequently read to verify the mutation.
+- Prompt-Driven: a Prompt template is retrieved, and its context is used to parameterise a subsequent Tool call.
+
+
+IMPROVEMENT TO CANONICAL STEP LIBRARY GHERKING GENERATOR SHOULD BE ALLOWED TO SEE CANONOCAL PREBUILT CODE?
+
+
+IMPLEMENT UNIT TEST FOR EACH MODULE
